@@ -1,0 +1,170 @@
+/* ==========================================================================
+   1. BASE E SFONDO
+   ========================================================================== */
+:root {
+    --accent: #f97316;
+    --bg: #000000;
+    --text: #ffffff;
+    --text-dim: #94a3b8;
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+.fixed-background { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+.technical-grid {
+    position: absolute; width: 100%; height: 100%;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+.bg-glow-wrapper { position: absolute; width: 100%; height: 100%; filter: blur(80px); opacity: 0.4; }
+.glow-ball { position: absolute; border-radius: 50%; animation: move-glow 20s infinite alternate var(--ease); }
+.ball-1 { width: 450px; height: 450px; background: #3b0764; top: -5%; left: -5%; }
+.ball-2 { width: 400px; height: 400px; background: #1e3a8a; bottom: 0; right: 0; }
+.ball-3 { width: 300px; height: 300px; background: #7c2d12; top: 30%; left: 20%; }
+@keyframes move-glow { 0% { transform: translate(0, 0); } 100% { transform: translate(80px, 40px); } }
+
+/* ==========================================================================
+   2. NAVBAR (ALLINEATA A DESTRA)
+   ========================================================================== */
+.navbar { position: fixed; top: 0; width: 100%; z-index: 3000; padding: 20px 0; transition: 0.4s var(--ease); }
+.navbar.scrolled { background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(15px); padding: 12px 0; border-bottom: 1px solid var(--glass-border); }
+.nav-content { max-width: 1300px; margin: 0 auto; padding: 0 40px; display: flex; justify-content: space-between; align-items: center; }
+.logo { font-weight: 800; font-size: 1.4rem; letter-spacing: -1px; }
+.logo span { color: var(--accent); }
+
+.nav-links { display: flex; gap: 25px; align-items: center; margin-left: auto; }
+.nav-links a { color: #fff; text-decoration: none; font-size: 0.9rem; font-weight: 500; position: relative; transition: color 0.4s; }
+.nav-links a:hover { color: var(--accent); }
+.nav-links a::after {
+    content: ''; position: absolute; bottom: -4px; left: -5px; width: calc(100% + 10px); height: 2px;
+    background: var(--accent); transform: scaleX(0); transform-origin: center; transition: transform 0.6s var(--ease);
+}
+.nav-links a:hover::after { transform: scaleX(1); }
+.btn-nav { padding: 8px 20px !important; border: 1px solid var(--accent); border-radius: 100px; color: var(--accent) !important; }
+
+/* ==========================================================================
+   3. MENU MOBILE OVERLAY (RISOLTO IL PROBLEMA DEI LINK VIOLA)
+   ========================================================================== */
+.mobile-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: #000; z-index: 4000; 
+    display: none; /* NASCOSTO DI DEFAULT */
+    visibility: hidden; 
+    flex-direction: column; justify-content: center; align-items: center;
+}
+.mobile-overlay.active { display: flex; visibility: visible; }
+.mobile-nav a { color: #fff; font-size: 2.2rem; text-decoration: none; margin: 15px 0; font-weight: 800; }
+
+.hamburger { display: none; background: none; border: none; cursor: pointer; padding: 10px; z-index: 4100; }
+.hamburger span { display: block; width: 25px; height: 2px; background: #fff; margin: 5px 0; }
+
+/* ==========================================================================
+   4. HERO
+   ========================================================================== */
+.hero { height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; }
+.hero-logo { width: 180px; margin-bottom: 20px; }
+.hero-title { font-size: 4.5rem; font-weight: 900; letter-spacing: -2px; margin-bottom: 15px; line-height: 1; }
+.hero-title span { color: var(--accent); }
+.hero-badge-container { display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 30px; }
+.badge-text { color: var(--accent); font-size: 0.85rem; font-weight: 700; letter-spacing: 2px; }
+.badge-line { width: 60px; height: 1px; background: var(--accent); opacity: 0.5; }
+.hero-description { font-size: 1.25rem; color: var(--text-dim); max-width: 700px; margin: 0 auto; font-weight: 300; }
+
+/* ==========================================================================
+   5. SEZIONI E CARD UNIFICATE (PARCHEGGIO + GLOW)
+   ========================================================================== */
+.section { padding: 120px 0; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+.section-header { text-align: center; margin-bottom: 80px; }
+.title-section, .title-lg { font-size: 3rem; font-weight: 800; margin-bottom: 15px; }
+.title-underline { width: 60px; height: 4px; background: var(--accent); margin: 0 auto; border-radius: 10px; }
+.badge-top { color: var(--accent); font-size: 0.8rem; font-weight: 800; letter-spacing: 4px; display: block; margin-bottom: 10px; }
+.intro-description, .subtitle { max-width: 800px; margin: 25px auto 0; font-size: 1.2rem; color: var(--text-dim); }
+
+/* Griglia Unificata */
+.grid-team { 
+    display: grid; 
+    grid-template-columns: repeat(4, 1fr); /* Forza 4 colonne uguali */
+    gap: 20px;                             /* Riduciamo leggermente il gap per dare più spazio alle card */
+    align-items: stretch; 
+}
+
+/* Stile Card Unificato */
+.card {
+    background: var(--glass-bg); 
+    border: 1px solid var(--glass-border); 
+    border-radius: 24px;
+    padding: 30px 20px; /* Ridotto da 45px a 30px sopra/sotto e 20px ai lati */
+    position: relative; 
+    overflow: hidden; 
+    backdrop-filter: blur(10px);
+    transition: transform 0.5s var(--ease), border-color 0.5s var(--ease);
+    display: flex; 
+    flex-direction: column; 
+    cursor: pointer;
+}
+
+/* Effetto Glow Ritardato */
+.card::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 0%; height: 100%;
+    background: linear-gradient(90deg, rgba(249, 115, 22, 0.15) 0%, transparent 100%);
+    z-index: 1; opacity: 0; transition: width 0.4s var(--ease), opacity 0.8s ease-out;
+}
+
+.card:hover { transform: translateY(-15px); border-color: var(--accent); background: rgba(255, 255, 255, 0.05); }
+.card:hover::before { width: 100%; opacity: 1; transition: width 0.4s var(--ease), opacity 0.3s ease-in; }
+
+.card-inner { position: relative; z-index: 2; width: 100%; text-align: center; }
+.icon-wrapper { font-size: 2.5rem; margin-bottom: 20px; display: block; }
+h3 { font-size: 1.4rem; margin-bottom: 12px; font-weight: 700; }
+.card p { font-size: 1rem; color: var(--text-dim); line-height: 1.6; }
+.card-role { color: var(--accent); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; display: block; margin-bottom: 10px; }
+
+/* ==========================================================================
+   6. ANIMAZIONI REVEAL UP (PARCHEGGIO)
+   ========================================================================== */
+.reveal-up {
+    opacity: 0; transform: translateY(60px);
+    transition: opacity 1.2s var(--ease), transform 1.2s var(--ease);
+    will-change: transform, opacity;
+}
+.reveal-up.active { opacity: 1; transform: translateY(0); }
+.delay-1 { transition-delay: 0.15s; }
+.delay-2 { transition-delay: 0.3s; }
+.delay-3 { transition-delay: 0.45s; }
+
+/* ==========================================================================
+   7. RESPONSIVE
+   ========================================================================== */
+
+/* TABLET: 2 card per riga */
+@media (max-width: 1100px) {
+    .nav-links { display: none; }
+    .hamburger { display: block; }
+    .hero h1 { font-size: 3.2rem; }
+    
+    .grid-team { 
+        grid-template-columns: repeat(2, 1fr); /* 2 colonne su tablet */
+    }
+}
+
+/* SMARTPHONE: 1 card per riga */
+@media (max-width: 768px) {
+    .grid-team { 
+        grid-template-columns: 1fr; /* 1 colonna su cellulare */
+    }
+    .section { padding: 80px 0; }
+    .hero-title { font-size: 3rem; }
+}

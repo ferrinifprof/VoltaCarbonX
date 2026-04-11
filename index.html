@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoltacarbonX | Performance & Innovation</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- BACKGROUND FISSO -->
+    <div class="fixed-background">
+        <div class="bg-glow-wrapper">
+            <div class="glow-ball ball-1"></div>
+            <div class="glow-ball ball-2"></div>
+            <div class="glow-ball ball-3"></div>
+        </div>
+        <div class="technical-grid"></div>
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="nav-content">
+            <div class="logo">Voltacarbon<span>X</span></div>
+            <nav class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#chi-siamo">Chi Siamo</a>
+                <a href="#progetto">Progetto</a>
+                <a href="#team">Team</a>
+                <a href="#car-model">Car Model</a>
+                <a href="#media">Media</a>
+                <a href="#sponsor">Sponsor</a>
+                <a href="#contatti" class="btn-nav">Contatti</a>
+            </nav>
+            <button class="hamburger" id="h-btn"><span></span><span></span></button>
+        </div>
+    </header>
+
+    <!-- MENU MOBILE OVERLAY -->
+    <div class="mobile-overlay" id="m-overlay">
+        <nav class="mobile-nav">
+            <a href="#home">Home</a>
+            <a href="#chi-siamo">Chi Siamo</a>
+            <a href="#progetto">Progetto</a>
+            <a href="#team">Team</a>
+            <a href="#contatti">Contatti</a>
+        </nav>
+    </div>
+
+    <main>
+        <!-- HERO -->
+        <section class="hero" id="home">
+            <div class="hero-inner reveal-up">
+                <div class="hero-logo-container">
+                    <img src="logo.png" alt="Logo" class="hero-logo">
+                </div>
+                <h1 class="hero-title">Voltacarbon<span>X</span></h1>
+                <div class="hero-badge-container">
+                    <div class="badge-line"></div>
+                    <div class="badge-text">INNOVATION • SPEED • ENGINEERING</div>
+                    <div class="badge-line"></div>
+                </div>
+                <p class="hero-description">
+                    Innovazione, velocità e ingegneria. Il nostro team progetta e realizza modellini di Formula 1 stampati in 3D per competizioni ad aria compressa.
+                </p>
+            </div>
+        </section>
+
+        <!-- CHI SIAMO -->
+        <section id="chi-siamo" class="section reveal-up">
+            <div class="container">
+                <div class="section-header">
+                    <span class="badge-top">ABOUT US</span>
+                    <h2 class="title-section">Chi Siamo</h2>
+                    <div class="title-underline"></div>
+                    <p class="intro-description">
+                        VoltacarbonX è un team di studenti dell'ISIS Gobetti-Volta di Bagno a Ripoli (FI) che lavora alla progettazione e realizzazione di modellini di auto di Formula 1.
+                    </p>
+                </div>
+
+                <div class="grid-team">
+                    <div class="card reveal-up">
+                        <div class="card-inner">
+                            <div class="icon-wrapper"></div>
+                            <h3>La Scuola</h3>
+                            <p>ISIS Gobetti-Volta, un istituto che promuove l'innovazione tecnica e la creatività.</p>
+                        </div>
+                    </div>
+                    <div class="card reveal-up delay-1">
+                        <div class="card-inner">
+                            <div class="icon-wrapper"></div>
+                            <h3>Il Team</h3>
+                            <p>Studenti appassionati che lavorano come una vera scuderia, dal design alla pista.</p>
+                        </div>
+                    </div>
+                    <div class="card reveal-up delay-2">
+                        <div class="card-inner">
+                            <div class="icon-wrapper"></div>
+                            <h3>La Missione</h3>
+                            <p>Unire scienza e tecnologia per superare i limiti dell'aerodinamica.</p>
+                        </div>
+                    </div>
+                    <div class="card reveal-up delay-3">
+                        <div class="card-inner">
+                            <div class="icon-wrapper"></div>
+                            <h3>Dove Siamo</h3>
+                            <p>Bagno a Ripoli (FI), Italia. Il nostro laboratorio è il cuore del progetto.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TEAM -->
+        <section id="team" class="section reveal-up">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="title-lg">Il Nostro Team</h2>
+                    <div class="title-underline"></div>
+                    <p class="subtitle">Le menti dietro la Volta Carbon Race</p>
+                </div>
+                <div class="grid-team">
+                    <div class="card reveal-up">
+                        <div class="card-inner">
+                            <span class="card-role">Management</span>
+                            <h3>Team Leader</h3>
+                            <p>Coordinamento tecnico e strategico della scuderia.</p>
+                        </div>
+                    </div>
+                    <div class="card reveal-up delay-1">
+                        <div class="card-inner">
+                            <span class="card-role">Engineering</span>
+                            <h3>Carbon Specialist</h3>
+                            <p>Analisi strutturale e posa dei materiali compositi.</p>
+                        </div>
+                    </div>
+                    <div class="card reveal-up delay-2">
+                        <div class="card-inner">
+                            <span class="card-role">Aerodynamics</span>
+                            <h3>Aero Designer</h3>
+                            <p>Simulazioni CFD e ottimizzazione dei flussi.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
